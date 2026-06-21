@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph Clients
+      WEB[Next.js 16 customer site<br/>loroplanner.com]
+      ADM[React 19 admin SPA]
+    end
+
+    subgraph ContentPlane["AI content plane"]
+      OPUS[Claude Opus]
+      MCP[Custom MCP server<br/>80+ typed tools]
+      OPUS --> MCP
+    end
+
+    WEB --> GQL[GraphQL gateway / BFF]
+    ADM --> GQL
+    MCP --> GQL
+
+    subgraph Services["Go microservices (gRPC)"]
+      GEO[geography]
+      ATT[attractions]
+      ITI[itineraries<br/>+ cost engine]
+      TRA[transport]
+      PIC[pictures]
+      SEO[seo]
+      MAP[maps]
+      OTH[translator · ai-gateway · support]
+    end
+
+    GQL --> GEO & ATT & ITI & TRA & PIC & SEO & MAP & OTH
+    Services --> PG[(PostgreSQL<br/>JSONB · GIN indexes)]
+    GQL --> REDIS[(Redis<br/>cache + APQ)]
+    Services -. telemetry .-> OTEL[OpenTelemetry]

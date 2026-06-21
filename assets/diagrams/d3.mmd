@@ -1,0 +1,10 @@
+flowchart TD
+    IN["Human input: one name<br/>(an attraction, city, or itinerary)"] --> CMD[One command]
+    CMD --> RUN["One autonomous Claude Opus run — 10–25 min"]
+    RUN --> W["Researches the entity on the web<br/>Fills EVERY field: 12-language name + descriptions,<br/>tickets, visitor-kind discounts, opening hours,<br/>coordinates, tags, interesting facts"]
+    W --> MCP["Writes everything via the MCP server<br/>(typed, validated API calls — never raw DB writes)"]
+    MCP --> DB[("Saved as 'ready for review'")]
+    DB --> REV["Light human pass in admin:<br/>open form · spot-check · flip status"]
+    REV --> PUB["Published — live in 12 languages"]
+    style IN fill:#2563eb,color:#fff
+    style PUB fill:#16a34a,color:#fff

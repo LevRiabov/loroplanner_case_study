@@ -1,0 +1,8 @@
+flowchart TD
+    A[Attractions<br/>cost · duration · hours · coords] --> R1[City-day route]
+    C[Cities<br/>hotel/food/transport prices] --> R1
+    T[Transport links<br/>train · car · taxi · bike] --> R2
+    R1 --> R2[Multi-city day trip]
+    R2 --> R3[Multi-day itinerary]
+    R3 --> OUT[Personalized plan +<br/>full itemized cost breakdown]
+    style OUT fill:#2563eb,color:#fff
