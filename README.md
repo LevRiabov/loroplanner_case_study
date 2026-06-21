@@ -6,6 +6,7 @@
 > **Live:** [loroplanner.com](https://loroplanner.com)
 > **Stack:** Go (gRPC + GraphQL), PostgreSQL, Redis, Next.js 16, React 19, TypeScript, a custom MCP server, Claude Opus.
 > **Contact:** levriabov12345678@gmail.com
+> 📄 **Prefer a PDF?** [Download the case study](CASE_STUDY.pdf)
 
 ---
 
